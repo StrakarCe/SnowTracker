@@ -3,6 +3,13 @@
 Offline-first Flutter application for recording snowboard sessions. The first
 delivery focuses on an explicit GPS session lifecycle and local persistence.
 
+## Contributing
+
+Please follow our [Code of Conduct](./CODE_OF_CONDUCT.md). Use the
+[GitHub issue forms](https://github.com/StrakarCe/SnowTracker/issues/new/choose)
+to report a bug or suggest a feature. When submitting a pull request, use the
+template to explain what changed and how you tested it.
+
 ## Requirements
 
 - Flutter 3.50.3 (Dart 3.14.3); the version is recorded in `.flutter-version`.

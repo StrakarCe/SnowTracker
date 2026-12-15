@@ -1,0 +1,29 @@
+name: Bug report
+description: Report something that is not working as expected in SnowTracker.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the shortest sequence of actions that triggers the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual and expected behavior
+      description: Explain what happened and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: App and device information
+      description: Include the app version or commit, Android or iOS version, and device model. For GPS issues, mention whether the screen was locked and whether background location was allowed.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Optional. Remove raw GPS coordinates, route traces, credentials, and other personal data before posting.
