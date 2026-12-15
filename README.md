@@ -30,6 +30,21 @@ GitHub Actions runs formatting, static analysis, tests, and an Android release
 APK build. A macOS workflow separately builds an **unsigned** iOS application;
 it does not produce a signed IPA or configure TestFlight.
 
+### Codemagic
+
+After committing and pushing [codemagic.yaml](./codemagic.yaml), open SnowTracker
+in Codemagic, choose **Start new build**, and select the branch and workflow.
+Both workflows generate Drift sources, run static analysis, and run tests before
+building:
+
+- **Android - Test APK** produces `app-release.apk`, signed with a debug key for
+  device testing, not for Google Play.
+- **iOS - Unsigned build** produces `SnowTrack-unsigned.zip`, containing
+  `Runner.app`. It is not installable on an iPhone and cannot be sent to
+  TestFlight. A signed IPA requires Apple signing to be configured separately.
+
+The workflows are manual and do not publish to any store.
+
 ## Current boundaries
 
 - Session lifecycle is manual: start, pause, resume, and finish.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://codemagic.io/codemagic-schema.json
+definitions:
+  scripts:
+    - &resolve_dependencies
+      name: Install locked Flutter dependencies
+      script: flutter pub get --enforce-lockfile
+    - &generate_drift
+      name: Generate Drift sources
+      script: dart run build_runner build
+    - &analyze
+      name: Run static analysis
+      script: flutter analyze --no-pub --fatal-infos
+    - &test
+      name: Run Flutter tests
+      script: flutter test --no-pub --reporter expanded
+
+workflows:
+  android-test-apk:
+    name: Android - Test APK
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: &flutter_version '3.50.3'
+      java: 17
+    scripts:
+      - *resolve_dependencies
+      - *generate_drift
+      - *analyze
+      - *test
+      - name: Build Android APK
+        script: flutter build apk --release --no-pub
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+
+  ios-unsigned:
+    name: iOS - Unsigned build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: *flutter_version
+      xcode: latest
+    scripts:
+      - *resolve_dependencies
+      - *generate_drift
+      - *analyze
+      - *test
+      - name: Compile iOS without signing
+        script: flutter build ios --release --no-codesign --no-pub
+      - name: Archive the unsigned app
+        script: ditto -c -k --keepParent build/ios/iphoneos/Runner.app build/ios/iphoneos/SnowTrack-unsigned.zip
+    artifacts:
+      - build/ios/iphoneos/SnowTrack-unsigned.zip
